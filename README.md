@@ -15,7 +15,7 @@ A backend for managing an organization's personnel records, built with **Spring 
 
 The API is deployed on AWS EC2 and ready to test in your browser, no setup needed:
 
-**Swagger UI: [http://13.53.212.231:8082/swagger-ui/index.html](http://13.53.212.231:8082/swagger-ui/index.html)**
+**Swagger UI: [http://16.171.182.215:8081/swagger-ui/index.html](http://16.171.182.215:8081/swagger-ui/index.html)**
 
 | Role | Email | Password | Access |
 |------|-------|----------|--------|
