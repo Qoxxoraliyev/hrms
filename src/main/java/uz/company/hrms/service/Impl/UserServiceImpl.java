@@ -1,6 +1,9 @@
 package uz.company.hrms.service.Impl;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.web.server.ResponseStatusException;
+import uz.company.hrms.config.DemoDataSeeder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import uz.company.hrms.dto.UserCreateDTO;
@@ -72,6 +75,7 @@ public class UserServiceImpl implements UserService {
     @Transactional
     public void updatePassword(Long id, UserPasswordUpdateDTO dto){
         User user=getUser(id);
+        protectDemoAccount(user);
         if (!passwordEncoder.matches(dto.oldPassword(),user.getPassword())){
             throw new RuntimeException("Old password is incorrect");
         }
@@ -86,7 +90,16 @@ public class UserServiceImpl implements UserService {
 
         User user=userRepository.findById(id)
                 .orElseThrow(()->new RuntimeException("User not found: "+id));
+        protectDemoAccount(user);
         userRepository.delete(user);
+    }
+
+    // demo akkauntlarni o'chirish yoki parolini o'zgartirish mumkin emas
+    private void protectDemoAccount(User user){
+        if (DemoDataSeeder.DEMO_EMAILS.contains(user.getEmail())){
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN,
+                    "Demo accounts cannot be modified or deleted");
+        }
     }
 
     private User getUser(Long id){

@@ -7,7 +7,7 @@ services:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: 1984
     ports:
-      - "5433:5432"
+      - "${HRMS_DB_PORT:-5433}:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     restart: unless-stopped
@@ -16,7 +16,7 @@ services:
     build: .
     container_name: hrms-app
     ports:
-      - "8081:8080"
+      - "${HRMS_PORT:-8081}:8080"
     depends_on:
       - postgres
     environment:
